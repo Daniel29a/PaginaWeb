@@ -1852,3 +1852,42 @@ contenedorPaquetes.textContent =
 actualizarContador();
 
 cargarRitmos();
+// =================================
+// DETECCIÓN DEL NAVEGADOR DE TIKTOK
+// =================================
+
+function detectarNavegadorTikTok() {
+
+    const navegador = navigator.userAgent || "";
+
+    return /TikTok|musical_ly|BytedanceWebview|ByteLocale|aweme|trill/i
+        .test(navegador);
+
+}
+
+// =================================
+// MOSTRAR AVISOS PARA TIKTOK
+// =================================
+
+function configurarAvisosTikTok() {
+
+    const desdeTikTok = detectarNavegadorTikTok();
+
+    const avisos = [
+        document.getElementById("aviso-tiktok"),
+        document.getElementById("aviso-tiktok-carrito")
+    ];
+
+    avisos.forEach(aviso => {
+
+        if (aviso) {
+
+            aviso.hidden = !desdeTikTok;
+
+        }
+
+    });
+
+}
+
+configurarAvisosTikTok();

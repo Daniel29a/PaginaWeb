@@ -2326,3 +2326,86 @@ body:has(#modal-paquete[open]) .whatsapp-flotante {
     }
 
 }
+/* =================================
+   AVISO PARA CLIENTES DE TIKTOK
+================================= */
+
+.aviso-tiktok {
+    background-color: #191609;
+    border: 1px solid #66551c;
+    border-left: 4px solid var(--dorado);
+    border-radius: 12px;
+    padding: 18px 20px;
+    color: var(--blanco);
+    line-height: 1.6;
+    overflow-wrap: break-word;
+}
+
+/* MANTENER OCULTO HASTA DETECTAR TIKTOK */
+
+.aviso-tiktok[hidden] {
+    display: none !important;
+}
+
+/* TÍTULO DEL AVISO */
+
+.aviso-tiktok > strong {
+    display: block;
+    color: var(--dorado);
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+/* INSTRUCCIONES PARA EL CLIENTE */
+
+.aviso-tiktok p {
+    color: #dddddd;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.aviso-tiktok p strong {
+    color: var(--dorado);
+}
+
+/* AVISO EN LA PÁGINA PRINCIPAL */
+
+#aviso-tiktok {
+    width: 88%;
+    max-width: 1200px;
+    margin: 20px auto 0;
+}
+
+/* AVISO DENTRO DEL CARRITO */
+
+#aviso-tiktok-carrito {
+    width: 100%;
+    margin: 0 0 18px;
+    flex-shrink: 0;
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 600px) {
+
+    #aviso-tiktok {
+        width: 90%;
+        margin: 15px auto 0;
+    }
+
+    .aviso-tiktok {
+        padding: 14px 16px;
+        border-radius: 10px;
+    }
+
+    .aviso-tiktok > strong {
+        font-size: 15px;
+    }
+
+    .aviso-tiktok p {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+}
