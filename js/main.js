@@ -5,28 +5,20 @@
 // =================================
 
 const paquete = {
-
     id: 1001,
-
     nombre: "Paquete de 10 ritmos",
-
     precio: 25,
-
     incluidos: new Set([
         1, 2, 3, 4, 5,
         6, 7, 8, 9, 10
     ])
-
 };
 
 const claveCarrito = "carritoDanielYamaha";
-
 const telefono = "50576426828";
-
 const productos = new Map();
 
 let carrito = [];
-
 
 // =================================
 // FUNCIONES AUXILIARES
@@ -39,38 +31,22 @@ const dinero = valor => "$" + valor.toFixed(2);
 const incluido = id => paquete.incluidos.has(id);
 
 const enlaceWhatsApp = texto =>
-
     "https://api.whatsapp.com/send?phone=" +
     telefono +
     "&text=" +
     encodeURIComponent(texto);
 
-
 // =================================
 // ELEMENTOS DEL DOCUMENTO HTML
 // =================================
 
-const contenedor =
-    porId("contenedor-ritmos");
-
-const botonCarrito =
-    document.querySelector(".carrito");
-
-const panel =
-    porId("panel-carrito");
-
-const lista =
-    porId("lista-carrito");
-
-const pedido =
-    porId("finalizar-pedido");
-
-const buscador =
-    porId("buscador-ritmos");
-
-const filtro =
-    porId("filtro-genero");
-
+const contenedor = porId("contenedor-ritmos");
+const botonCarrito = document.querySelector(".carrito");
+const panel = porId("panel-carrito");
+const lista = porId("lista-carrito");
+const pedido = porId("finalizar-pedido");
+const buscador = porId("buscador-ritmos");
+const filtro = porId("filtro-genero");
 
 // =================================
 // GUARDAR CARRITO EN LOCALSTORAGE
@@ -95,7 +71,6 @@ function guardarCarrito() {
     }
 
 }
-
 
 // =================================
 // RECUPERAR CARRITO GUARDADO
@@ -146,7 +121,6 @@ function recuperarCarrito() {
 
 }
 
-
 // =================================
 // ACTUALIZAR CONTADOR Y BOTONES
 // =================================
@@ -173,34 +147,20 @@ function actualizarContador() {
             boton.disabled =
                 agregado || !productos.has(id);
 
-            // Producto agregado individualmente
-
             if (agregado) {
 
                 boton.textContent = "✓ Agregado";
 
-            }
-
-            // Producto incluido en el paquete
-
-            else if (cubierto) {
+            } else if (cubierto) {
 
                 boton.textContent = "Ya incluido";
 
-            }
-
-            // Botón del paquete disponible
-
-            else if (id === paquete.id) {
+            } else if (id === paquete.id) {
 
                 boton.textContent =
                     "🛒 Agregar paquete al carrito";
 
-            }
-
-            // Ritmo individual disponible
-
-            else {
+            } else {
 
                 boton.textContent = "+ Agregar";
 
@@ -209,7 +169,6 @@ function actualizarContador() {
         });
 
 }
-
 
 // =================================
 // APLICAR CAMBIOS AL CARRITO
@@ -231,7 +190,6 @@ function aplicarCarrito(ids) {
 
 }
 
-
 // =================================
 // CALCULAR TOTAL DEL PEDIDO
 // =================================
@@ -239,38 +197,24 @@ function aplicarCarrito(ids) {
 function calcularTotal(ids) {
 
     return ids.reduce(
-
         (suma, id) =>
             suma + productos.get(id).precio,
-
         0
-
     );
 
 }
-
 
 // =================================
 // ELEMENTOS DEL MODAL
 // =================================
 
-const modalPaquete =
-    porId("modal-paquete");
-
-const modalProductos =
-    porId("modal-productos");
-
-const modalTotalActual =
-    porId("modal-total-actual");
-
-const modalTotalNuevo =
-    porId("modal-total-nuevo");
-
-const modalBeneficio =
-    porId("modal-beneficio");
+const modalPaquete = porId("modal-paquete");
+const modalProductos = porId("modal-productos");
+const modalTotalActual = porId("modal-total-actual");
+const modalTotalNuevo = porId("modal-total-nuevo");
+const modalBeneficio = porId("modal-beneficio");
 
 let carritoPendiente = null;
-
 
 // =================================
 // MOSTRAR MODAL DEL PAQUETE
@@ -281,8 +225,6 @@ function mostrarModalPaquete(reemplazados, nuevos) {
     carritoPendiente = nuevos;
 
     modalProductos.replaceChildren();
-
-    // Mostrar ritmos incluidos
 
     reemplazados.forEach(id => {
 
@@ -300,7 +242,6 @@ function mostrarModalPaquete(reemplazados, nuevos) {
 
     });
 
-
     // Calcular precios
 
     const totalActual =
@@ -315,7 +256,6 @@ function mostrarModalPaquete(reemplazados, nuevos) {
     const adicionales =
         paquete.incluidos.size - reemplazados.length;
 
-
     // Mostrar precios
 
     modalTotalActual.textContent =
@@ -323,7 +263,6 @@ function mostrarModalPaquete(reemplazados, nuevos) {
 
     modalTotalNuevo.textContent =
         dinero(totalNuevo);
-
 
     // Mostrar beneficio automáticamente
 
@@ -334,42 +273,29 @@ function mostrarModalPaquete(reemplazados, nuevos) {
     if (diferencia > 0) {
 
         modalBeneficio.textContent =
-
             "Por solo " +
-
             dinero(diferencia) +
-
             " USD adicionales obtienes " +
-
             textoRitmos + ".";
 
     } else if (diferencia < 0) {
 
         modalBeneficio.textContent =
-
             "¡Ahorras " +
-
             dinero(Math.abs(diferencia)) +
-
             " USD al elegir el paquete completo!";
 
     } else {
 
         modalBeneficio.textContent =
-
             "Obtén el paquete completo " +
-
             "sin pagar dinero adicional.";
 
     }
 
-
-    // Abrir ventana personalizada
-
     modalPaquete.showModal();
 
 }
-
 
 // =================================
 // CONFIRMAR CAMBIO DE PAQUETE
@@ -386,7 +312,6 @@ porId("confirmar-paquete")
 
     });
 
-
 // =================================
 // CANCELAR CAMBIO DE PAQUETE
 // =================================
@@ -398,9 +323,6 @@ porId("cancelar-paquete")
 
     });
 
-
-// Cerrar mediante la X
-
 porId("cerrar-modal")
     .addEventListener("click", () => {
 
@@ -408,15 +330,11 @@ porId("cerrar-modal")
 
     });
 
-
-// Limpiar datos pendientes al cerrar
-
 modalPaquete.addEventListener("close", () => {
 
     carritoPendiente = null;
 
 });
-
 
 // =================================
 // AGREGAR PRODUCTOS AL CARRITO
@@ -428,40 +346,28 @@ function agregarProducto(id) {
 
     if (carrito.includes(id)) return;
 
-
     // Evitar compras duplicadas
 
     if (
-
         incluido(id) &&
-
         carrito.includes(paquete.id)
-
     ) {
 
-     mostrarNotificacion(
-
-    productos.get(id).nombre +
-
-    " ya está incluido en tu paquete de 10 ritmos.",
-
-    "advertencia"
-
-);
+        mostrarNotificacion(
+            productos.get(id).nombre +
+            " ya está incluido en tu paquete de 10 ritmos.",
+            "advertencia"
+        );
 
         return;
 
     }
 
-
     // Comprobar productos incluidos en el paquete
 
     if (
-
         id === paquete.id &&
-
         carrito.some(incluido)
-
     ) {
 
         const reemplazados =
@@ -473,9 +379,6 @@ function agregarProducto(id) {
 
         nuevos.push(paquete.id);
 
-
-        // Abrir ventana personalizada
-
         mostrarModalPaquete(
             reemplazados,
             nuevos
@@ -485,19 +388,16 @@ function agregarProducto(id) {
 
     }
 
-
     // Agregar producto normalmente
 
     aplicarCarrito([...carrito, id]);
-mostrarNotificacion(
 
-    productos.get(id).nombre +
+    mostrarNotificacion(
+        productos.get(id).nombre +
+        " agregado al carrito.",
+        "exito"
+    );
 
-    " agregado al carrito.",
-
-    "exito"
-
-);
 }
 
 // =================================
@@ -519,14 +419,11 @@ document.addEventListener("click", evento => {
 
 });
 
-
 // =================================
 // FINALIZAR PEDIDO POR WHATSAPP
 // =================================
 
 function actualizarPedidoWhatsApp(total) {
-
-    // Ocultar botón si el carrito está vacío
 
     pedido.hidden = carrito.length === 0;
 
@@ -537,9 +434,6 @@ function actualizarPedidoWhatsApp(total) {
         return;
 
     }
-
-
-    // Construir mensaje automático
 
     const mensaje = [
 
@@ -575,13 +469,9 @@ function actualizarPedidoWhatsApp(total) {
 
     ].join("\n");
 
-
-    // Generar enlace de WhatsApp
-
     pedido.href = enlaceWhatsApp(mensaje);
 
 }
-
 
 // =================================
 // MOSTRAR PRODUCTOS DEL CARRITO
@@ -591,17 +481,12 @@ function mostrarCarrito() {
 
     lista.replaceChildren();
 
-    // Comprobar si está vacío
-
     if (!carrito.length) {
 
         lista.textContent =
             "Tu carrito está vacío.";
 
     }
-
-
-    // Recorrer productos seleccionados
 
     for (const id of carrito) {
 
@@ -613,24 +498,15 @@ function mostrarCarrito() {
         fila.className = "producto-carrito";
 
         fila.innerHTML =
-
             '<div><h4></h4><p></p></div>' +
-
             '<button type="button" class="btn-eliminar">' +
             'Eliminar</button>';
-
-
-        // Nombre del producto
 
         fila.querySelector("h4").textContent =
             item.nombre;
 
-        // Precio del producto
-
         fila.querySelector("p").textContent =
             dinero(item.precio);
-
-        // Identificador del producto
 
         fila.querySelector("button").dataset.id =
             id;
@@ -639,20 +515,14 @@ function mostrarCarrito() {
 
     }
 
-
-    // Calcular total del pedido
-
     const total = calcularTotal(carrito);
 
     porId("total-carrito").textContent =
         dinero(total);
 
-    // Actualizar pedido de WhatsApp
-
     actualizarPedidoWhatsApp(total);
 
 }
-
 
 // =================================
 // ABRIR PANEL DEL CARRITO
@@ -666,7 +536,6 @@ botonCarrito.addEventListener("click", () => {
 
 });
 
-
 // =================================
 // CERRAR PANEL DEL CARRITO
 // =================================
@@ -675,7 +544,6 @@ porId("cerrar-carrito").addEventListener(
     "click",
     () => panel.close()
 );
-
 
 // =================================
 // ELIMINAR PRODUCTOS DEL CARRITO
@@ -693,21 +561,15 @@ lista.addEventListener("click", evento => {
     const producto = productos.get(id);
 
     aplicarCarrito(
-
         carrito.filter(
             productoId => productoId !== id
         )
-
     );
 
     mostrarNotificacion(
-
         producto.nombre +
-
         " eliminado del carrito.",
-
         "eliminado"
-
     );
 
 });
@@ -728,54 +590,32 @@ function crearTarjeta(ritmo) {
     tarjeta.innerHTML = [
 
         '<span class="genero"></span>',
-
         '<h3></h3>',
-
         '<p></p>',
-
         '<audio controls preload="none"></audio>',
-
         '<div class="tarjeta-inferior">',
-
         '<span class="precio"></span>',
-
         '<button type="button" class="btn-agregar">',
-
         '+ Agregar',
-
         '</button>',
-
         '</div>'
 
     ].join("");
 
-
-    // Género musical
-
     tarjeta.querySelector(".genero").textContent =
         ritmo.genero;
-
-    // Nombre del ritmo
 
     tarjeta.querySelector("h3").textContent =
         ritmo.nombre;
 
-    // Formato
-
     tarjeta.querySelector("p").textContent =
         "Formato: ." + ritmo.formato;
-
-    // Demostración musical
 
     tarjeta.querySelector("audio").src =
         ritmo.audio;
 
-    // Precio individual
-
     tarjeta.querySelector(".precio").textContent =
         dinero(ritmo.precio);
-
-    // Identificador del botón
 
     tarjeta.querySelector("button").dataset.id =
         ritmo.id;
@@ -783,7 +623,6 @@ function crearTarjeta(ritmo) {
     contenedor.appendChild(tarjeta);
 
 }
-
 
 // =================================
 // CONTROL DE REPRODUCCIÓN DE AUDIOS
@@ -805,9 +644,6 @@ function detenerAudio(audio) {
 
 }
 
-
-// Pausar y reiniciar los demás audios
-
 document.addEventListener("play", evento => {
 
     if (evento.target.tagName !== "AUDIO") return;
@@ -825,7 +661,6 @@ document.addEventListener("play", evento => {
 
 }, true);
 
-
 // =================================
 // NORMALIZAR TEXTO DEL BUSCADOR
 // =================================
@@ -839,7 +674,6 @@ function normalizarTexto(texto) {
         .trim();
 
 }
-
 
 // =================================
 // FILTRAR RITMOS
@@ -861,8 +695,6 @@ function filtrarRitmos() {
             Number(tarjeta.dataset.id)
         );
 
-        // Buscar por nombre o género
-
         const coincide =
 
             normalizarTexto(ritmo.nombre)
@@ -870,9 +702,6 @@ function filtrarRitmos() {
 
             normalizarTexto(ritmo.genero)
                 .includes(texto);
-
-
-        // Comprobar filtro seleccionado
 
         tarjeta.hidden =
 
@@ -882,9 +711,6 @@ function filtrarRitmos() {
                 filtro.value !== "" &&
                 filtro.value !== ritmo.genero
             );
-
-
-        // Detener audios ocultos
 
         if (tarjeta.hidden) {
 
@@ -900,9 +726,6 @@ function filtrarRitmos() {
 
     }
 
-
-    // Actualizar contador de resultados
-
     porId("contador-resultados").textContent =
 
         cantidad === 0
@@ -917,7 +740,6 @@ function filtrarRitmos() {
 
 }
 
-
 // =================================
 // EVENTOS DEL BUSCADOR
 // =================================
@@ -927,14 +749,10 @@ buscador.addEventListener(
     filtrarRitmos
 );
 
-
 filtro.addEventListener(
     "change",
     filtrarRitmos
 );
-
-
-// Limpiar filtros
 
 porId("limpiar-filtros").addEventListener(
     "click",
@@ -951,9 +769,8 @@ porId("limpiar-filtros").addEventListener(
     }
 );
 
-
 // =================================
-// CARGAR CATÁLOGO DESDE JSON
+// CARGAR CATÁLOGO SIN CACHÉ
 // =================================
 
 async function cargarRitmos() {
@@ -966,8 +783,15 @@ async function cargarRitmos() {
 
     try {
 
-        const respuesta =
-            await fetch("data/ritmos.json");
+        // Solicitar una versión actualizada del catálogo
+        // Evitar reutilizar precios antiguos de la caché
+
+        const respuesta = await fetch(
+            "data/ritmos.json?v=" + Date.now(),
+            {
+                cache: "no-store"
+            }
+        );
 
         if (!respuesta.ok) {
 
@@ -982,19 +806,15 @@ async function cargarRitmos() {
 
         const generos = new Set();
 
-
         // Limpiar catálogo
 
         contenedor.replaceChildren();
 
         filtro.options.length = 1;
 
-
         // Registrar ritmos individuales
 
         for (const ritmo of ritmos) {
-
-            // Validar identificadores y precios
 
             if (
 
@@ -1009,14 +829,11 @@ async function cargarRitmos() {
             ) {
 
                 throw new Error(
-
                     "Revisa el ID y precio de " +
                     ritmo.nombre
-
                 );
 
             }
-
 
             productos.set(ritmo.id, ritmo);
 
@@ -1025,7 +842,6 @@ async function cargarRitmos() {
             crearTarjeta(ritmo);
 
         }
-
 
         // Generar géneros automáticamente
 
@@ -1039,11 +855,9 @@ async function cargarRitmos() {
 
         }
 
-
         // Registrar paquete de 10 ritmos
 
         productos.set(paquete.id, paquete);
-
 
         // Inicializar catálogo y carrito
 
@@ -1054,7 +868,6 @@ async function cargarRitmos() {
         actualizarContador();
 
         botonCarrito.disabled = false;
-
 
     } catch (error) {
 
@@ -1070,7 +883,6 @@ async function cargarRitmos() {
 
 }
 
-
 // =================================
 // VERIFICADOR DE COMPATIBILIDAD
 // =================================
@@ -1080,7 +892,6 @@ const modeloTeclado =
 
 const resultado =
     porId("resultado-compatibilidad");
-
 
 // MODELOS COMPATIBLES
 
@@ -1093,14 +904,12 @@ const modelosCompatibles = [
     "E443", "E453", "E463", "E473",
     "E483", "E583",
 
-
     // SERIE PSR-SX
 
     "SX600", "SX700", "SX720",
     "SX900", "SX920"
 
 ];
-
 
 // COMPROBAR MODELO
 
@@ -1114,17 +923,11 @@ porId("formulario-compatibilidad")
 
         if (!original) return;
 
-
-        // Normalizar modelo
-
         const modelo = original
             .toUpperCase()
             .replace(/[\s-]/g, "")
             .replace(/^YAMAHA/, "")
             .replace(/^PSR/, "");
-
-
-        // Modelo compatible
 
         if (modelosCompatibles.includes(modelo)) {
 
@@ -1132,41 +935,27 @@ porId("formulario-compatibilidad")
                 "modelo-compatible";
 
             resultado.textContent =
-
                 "✓ Yamaha PSR-" + modelo +
-
                 " es compatible según nuestro catálogo de ritmos.";
 
             return;
 
         }
 
-
-        // Modelo pendiente de confirmar
-
         resultado.className =
             "modelo-consultar";
 
         resultado.textContent =
-
             "No tenemos registrado este modelo. " +
-
             "Consúltanos para confirmar su compatibilidad.";
-
-
-        // Crear enlace de consulta
 
         const enlace =
             document.createElement("a");
 
         enlace.href = enlaceWhatsApp(
-
             "Hola, Daniel Ritmos Yamaha. 👋\n\n" +
-
             "Quisiera saber si sus ritmos son compatibles con mi teclado " +
-
             original + "."
-
         );
 
         enlace.target = "_blank";
@@ -1182,7 +971,6 @@ porId("formulario-compatibilidad")
 
     });
 
-
 // LIMPIAR RESULTADO AL ESCRIBIR
 
 modeloTeclado.addEventListener("input", () => {
@@ -1192,7 +980,6 @@ modeloTeclado.addEventListener("input", () => {
     resultado.className = "";
 
 });
-
 
 // =================================
 // AÑO AUTOMÁTICO DEL FOOTER
@@ -1207,7 +994,6 @@ if (anio) {
 
 }
 
-
 // =================================
 // MENÚ HAMBURGUESA
 // =================================
@@ -1220,7 +1006,6 @@ const menu =
 
 document.querySelector("header")
     .classList.add("menu-habilitado");
-
 
 // =================================
 // ABRIR Y CERRAR MENÚ
@@ -1244,28 +1029,19 @@ function cambiarEstadoMenu(abierto) {
     );
 
     botonMenu.setAttribute(
-
         "aria-label",
-
         abierto ? "Cerrar menú" : "Abrir menú"
-
     );
 
 }
 
-
-// Detectar clic en el botón
-
 botonMenu.addEventListener("click", () => {
 
     cambiarEstadoMenu(
-
         !botonMenu.classList.contains("activo")
-
     );
 
 });
-
 
 // =================================
 // CERRAR MENÚ AL SELECCIONAR OPCIÓN
@@ -1290,7 +1066,6 @@ document.addEventListener("click", evento => {
 
 });
 
-
 // =================================
 // CERRAR MENÚ CON ESCAPE
 // =================================
@@ -1312,7 +1087,6 @@ document.addEventListener("keydown", evento => {
     }
 
 });
-
 
 // =================================
 // RESTABLECER MENÚ AL CAMBIAR PANTALLA
@@ -1340,15 +1114,12 @@ const notificacionMensaje =
 
 let temporizadorNotificacion;
 
-
 function mostrarNotificacion(
     mensaje,
     tipo = "exito"
 ) {
 
     clearTimeout(temporizadorNotificacion);
-
-    // Mostrar dentro del diálogo activo si existe
 
     const dialogoActivo =
         document.querySelector("dialog[open]");
@@ -1361,12 +1132,8 @@ function mostrarNotificacion(
 
     }
 
-    // Establecer tipo de notificación
-
     notificacion.className =
         "notificacion " + tipo;
-
-    // Seleccionar icono
 
     if (tipo === "exito") {
 
@@ -1382,13 +1149,9 @@ function mostrarNotificacion(
 
     }
 
-    // Mostrar mensaje
-
     notificacionMensaje.textContent = mensaje;
 
     notificacion.classList.add("visible");
-
-    // Ocultar después de tres segundos
 
     temporizadorNotificacion = setTimeout(() => {
 

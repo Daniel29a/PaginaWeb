@@ -3,7 +3,7 @@
         "id": 1,
         "nombre": "Corrido Norteño",
         "genero": "Corrido",
-        "precio": 7,
+        "precio": 8,
         "formato": "STY",
         "audio": "assets/audio/corrido.mp3"
     },
@@ -11,7 +11,7 @@
         "id": 2,
         "nombre": "Vals Ranchera",
         "genero": "Ranchera",
-        "precio": 7,
+        "precio": 8,
         "formato": "STY",
         "audio": "assets/audio/vals.mp3"
     },
@@ -19,7 +19,7 @@
         "id": 3,
         "nombre": "Cumbia 1",
         "genero": "Cumbia",
-        "precio": 7,
+        "precio": 8,
         "formato": "STY",
         "audio": "assets/audio/cumbia1.mp3"
     },
@@ -27,7 +27,7 @@
         "id": 4,
         "nombre": "Cumbia 2",
         "genero": "Cumbia",
-        "precio": 7,
+        "precio": 8,
         "formato": "STY",
         "audio": "assets/audio/cumbia2.mp3"
     },
@@ -35,7 +35,7 @@
         "id": 5,
         "nombre": "Bolero",
         "genero": "Bolero",
-        "precio": 7,
+        "precio": 8,
         "formato": "STY",
         "audio": "assets/audio/bolero.mp3"
     },
@@ -43,7 +43,7 @@
         "id": 6,
         "nombre": "Júbilo 1",
         "genero": "Júbilo",
-        "precio": 7,
+        "precio": 8,
         "formato": "STY",
         "audio": "assets/audio/jubilo1.mp3"
     },
@@ -51,7 +51,7 @@
         "id": 7,
         "nombre": "Júbilo 2",
         "genero": "Júbilo",
-        "precio": 7,
+        "precio": 8,
         "formato": "STY",
         "audio": "assets/audio/jubilo2.mp3"
     },
@@ -59,7 +59,7 @@
         "id": 8,
         "nombre": "Adoración 1",
         "genero": "Adoración",
-        "precio": 7,
+        "precio": 8,
         "formato": "STY",
         "audio": "assets/audio/adoracion1.mp3"
     },
@@ -67,7 +67,7 @@
         "id": 9,
         "nombre": "Adoración 2",
         "genero": "Adoración",
-        "precio": 7,
+        "precio": 8,
         "formato": "STY",
         "audio": "assets/audio/adoracion2.mp3"
     },
@@ -75,7 +75,7 @@
         "id": 10,
         "nombre": "Adoración 3",
         "genero": "Adoración",
-        "precio": 7,
+        "precio": 8,
         "formato": "STY",
         "audio": "assets/audio/adoracion3.mp3"
     }
