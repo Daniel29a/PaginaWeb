@@ -1,0 +1,114 @@
+name: Publicar Daniel Ritmos Yamaha
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Preparar sitio web
+        run: |
+          mkdir -p _site
+
+          cp index.html _site/
+          cp -r css js data assets _site/
+
+      - name: Generar version automatica
+        run: |
+          python3 <<'PY'
+          import os
+          import json
+          import re
+          from pathlib import Path
+
+          version = os.environ["GITHUB_SHA"][:12]
+
+          carpeta = Path("_site")
+
+          archivo_version = carpeta / "data/version.json"
+
+          archivo_version.write_text(
+              json.dumps({"version": version}, indent=4),
+              encoding="utf-8"
+          )
+
+          archivo_js = carpeta / "js/actualizaciones.js"
+
+          codigo_js = archivo_js.read_text(encoding="utf-8")
+
+          codigo_js = re.sub(
+              r'const VERSION_ACTUAL = "[^"]*";',
+              f'const VERSION_ACTUAL = "{version}";',
+              codigo_js
+          )
+
+          archivo_js.write_text(
+              codigo_js,
+              encoding="utf-8"
+          )
+
+          archivo_html = carpeta / "index.html"
+
+          codigo_html = archivo_html.read_text(encoding="utf-8")
+
+          for recurso in [
+              "css/styles.css",
+              "js/main.js",
+              "js/actualizaciones.js"
+          ]:
+              codigo_html = re.sub(
+                  re.escape(recurso) + r'(?:\?v=[^"]*)?"',
+                  recurso + "?v=" + version + '"',
+                  codigo_html
+              )
+
+          archivo_html.write_text(
+              codigo_html,
+              encoding="utf-8"
+          )
+
+          print("Version generada:", version)
+          PY
+
+      - name: Subir sitio preparado
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+
+      - name: Publicar sitio web
+        id: deployment
+        uses: actions/deploy-pages@v4
