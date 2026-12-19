@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <!-- =================================
+         CONFIGURACIÓN GENERAL
+    ================================= -->
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#000000">
+
+    <meta name="author" content="Daniel Amador">
+
+
+    <!-- =================================
+         POSICIONAMIENTO SEO
+    ================================= -->
+
+    <title>Daniel Ritmos Yamaha | Ritmos profesionales para teclados</title>
+
+    <meta name="description"
+          content="Descubre ritmos profesionales para teclados Yamaha PSR-E y PSR-SX. Escucha demostraciones, compra ritmos individuales y paquetes desde Nicaragua.">
+
+    <meta name="robots"
+          content="index, follow">
+
+
+    <!-- =================================
+         FAVICON PERSONALIZADO
+    ================================= -->
+
+    <link rel="icon"
+          type="image/png"
+          href="assets/images/logo.png">
+
+    <link rel="apple-touch-icon"
+          href="assets/images/logo.png">
+
+
+    <!-- =================================
+         OPEN GRAPH - REDES SOCIALES
+    ================================= -->
+
+    <meta property="og:type"
+          content="website">
+
+    <meta property="og:locale"
+          content="es_NI">
+
+    <meta property="og:site_name"
+          content="Daniel Ritmos Yamaha">
+
+    <meta property="og:title"
+          content="Daniel Ritmos Yamaha | Ritmos Profesionales">
+
+    <meta property="og:description"
+          content="Dale vida a tu música con ritmos profesionales para teclados Yamaha. Escucha nuestras demostraciones y descubre nuestros paquetes.">
+
+    <!-- Agregaremos og:url y og:image al publicar -->
+
+
+    <!-- =================================
+         TARJETAS PARA X / TWITTER
+    ================================= -->
+
+    <meta name="twitter:card"
+          content="summary_large_image">
+
+    <meta name="twitter:title"
+          content="Daniel Ritmos Yamaha">
+
+    <meta name="twitter:description"
+          content="Ritmos profesionales para teclados Yamaha. Cumbias, corridos, adoraciones, júbilos, boleros y más.">
+
+    <!-- Agregaremos twitter:image al publicar -->
+
+
+    <!-- =================================
+         HOJA DE ESTILOS
+    ================================= -->
+
+    <link rel="stylesheet" href="css/styles.css">
+
+
+    <!-- =================================
+         JAVASCRIPT
+    ================================= -->
+
+    <script src="js/main.js" defer></script>
+
+</head>
+<body>
+
+<!-- =================================
+     BARRA DE NAVEGACIÓN
+================================= -->
+
+<header>
+
+    <!-- LOGO -->
+
+    <div class="logo">
+
+        <a href="#inicio">
+
+            <img src="assets/images/logo.png"
+                 alt="Daniel Ritmos Yamaha">
+
+        </a>
+
+    </div>
+
+    <!-- BOTÓN MENÚ HAMBURGUESA -->
+
+    <button class="menu-hamburguesa"
+            id="menu-hamburguesa"
+            type="button"
+            aria-label="Abrir menú"
+            aria-expanded="false"
+            aria-controls="menu-navegacion">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </button>
+
+    <!-- MENÚ DE NAVEGACIÓN -->
+
+    <nav id="menu-navegacion"
+         aria-label="Navegación principal">
+
+        <ul>
+
+            <li>
+                <a href="#inicio">Inicio</a>
+            </li>
+
+            <li>
+                <a href="#compatibilidad">
+                    Compatibilidad
+                </a>
+            </li>
+
+            <li>
+                <a href="#catalogo">Catálogo</a>
+            </li>
+
+            <li>
+                <a href="#paquetes">Paquetes</a>
+            </li>
+
+            <li>
+                <a href="#contacto">Contacto</a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+    <!-- CARRITO DE COMPRAS -->
+
+    <button class="carrito"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="panel-carrito">
+
+        🛒 Carrito (0)
+
+    </button>
+
+</header>
+
+    <!-- =================================
+         CONTENIDO PRINCIPAL
+    ================================= -->
+
+    <main>
+
+        <!-- PORTADA PRINCIPAL -->
+
+        <section class="hero" id="inicio">
+
+            <span class="etiqueta">
+                DANIEL RITMOS YAMAHA
+            </span>
+
+            <h1>
+                Dale vida a tu música con
+                <span>ritmos profesionales</span>
+            </h1>
+
+            <p>
+                Descubre ritmos exclusivos para teclados Yamaha.
+                Escucha, elige y encuentra el estilo perfecto
+                para tu música.
+            </p>
+
+            <div class="hero-botones">
+
+                <a href="#catalogo"
+                   class="btn-principal">
+
+                    Explorar ritmos
+
+                </a>
+
+                <a href="https://wa.me/50576426828"
+                   class="btn-whatsapp"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    WhatsApp
+
+                </a>
+
+            </div>
+
+        </section>
+<!-- =================================
+     COMPATIBILIDAD DE TECLADOS
+================================= -->
+
+<section class="compatibilidad" id="compatibilidad">
+
+    <h2>
+        ¿Tu teclado es <span>compatible?</span>
+    </h2>
+
+    <p class="descripcion-compatibilidad">
+        Consulta la compatibilidad de nuestros
+        ritmos con tu teclado Yamaha.
+    </p>
+
+    <div class="series-compatibles">
+
+        <div class="serie">
+            <h3>PSR-E</h3>
+          
+        </div>
+
+        
+        <div class="serie">
+            <h3>PSR-SX</h3>
+           
+        </div>
+
+    </div>
+
+    <!-- VERIFICADOR DE COMPATIBILIDAD -->
+
+    <div class="verificador">
+
+        <h3>Consulta tu modelo</h3>
+
+        <form id="formulario-compatibilidad">
+
+            <input
+                type="text"
+                id="modelo-teclado"
+                placeholder="Ejemplo: PSR-E473"
+                aria-label="Modelo de teclado Yamaha"
+                maxlength="40"
+                required
+            >
+
+            <button type="submit"
+                    id="verificar-modelo">
+
+                Verificar compatibilidad
+
+            </button>
+
+        </form>
+
+        <div id="resultado-compatibilidad"
+             aria-live="polite">
+
+        </div>
+
+    </div>
+
+</section>
+        <!-- =================================
+             CATÁLOGO DE RITMOS
+        ================================= -->
+
+        <section class="catalogo" id="catalogo">
+
+            <h2>
+                Nuestros <span>Ritmos</span>
+            </h2>
+
+            <p class="descripcion-catalogo">
+                Escucha y encuentra tu próximo ritmo favorito.
+            </p>
+<!-- =================================
+     BUSCADOR Y FILTROS
+================================= -->
+
+<div class="filtros-catalogo">
+
+    <!-- BUSCADOR -->
+
+    <input
+        type="search"
+        id="buscador-ritmos"
+        placeholder="Buscar ritmo..."
+        aria-label="Buscar ritmo"
+        autocomplete="off"
+    >
+
+    <!-- FILTRO POR GÉNERO -->
+
+    <select id="filtro-genero"
+            aria-label="Filtrar por género">
+
+        <option value="">
+            Todos los géneros
+        </option>
+
+    </select>
+
+    <!-- LIMPIAR FILTROS -->
+
+    <button id="limpiar-filtros"
+            type="button">
+
+        Limpiar
+
+    </button>
+
+</div>
+
+<!-- CONTADOR DE RESULTADOS -->
+
+<p id="contador-resultados"
+   aria-live="polite">
+</p>
+
+
+
+
+
+
+
+
+
+
+
+            <!-- TARJETAS GENERADAS CON JAVASCRIPT -->
+
+            <div class="contenedor-ritmos"
+                 id="contenedor-ritmos"
+                 aria-live="polite">
+
+            </div>
+
+        </section>
+<!-- =================================
+     PAQUETES DE RITMOS
+================================= -->
+
+<section class="paquetes" id="paquetes">
+
+    <h2>Nuestros <span>Paquetes</span></h2>
+
+    <p class="descripcion-paquetes">
+        Más ritmos para tu teclado Yamaha,
+        al mejor precio.
+    </p>
+
+    <div class="contenedor-paquetes">
+
+        <article class="tarjeta-paquete">
+
+            <span class="insignia-paquete">
+                OFERTA ESPECIAL
+            </span>
+
+            <h3>Paquete de 10 ritmos</h3>
+
+           
+
+            <!-- PRECIO INDIVIDUAL -->
+
+<div class="precio-individual">
+
+    <p>
+        Precio individual:
+        <strong>$7.00 por ritmo</strong>
+    </p>
+
+    <p>
+        10 ritmos × $7.00 =
+        <del>$70.00</del>
+    </p>
+
+</div>
+
+<!-- PRECIO DEL PAQUETE -->
+
+<div class="precio-paquete">
+
+    <strong>$25.00</strong>
+
+    <span class="moneda">USD</span>
+
+</div>
+
+<!-- AHORRO DEL CLIENTE -->
+
+<span class="ahorro">
+    Ahorras $45.00 USD (64%)
+</span>
+
+<!-- PRECIO POR RITMO -->
+
+<p class="precio-unitario-pack">
+    Cada ritmo te queda en solo
+    <strong>$2.50 USD</strong>
+</p>
+<!-- RITMOS INCLUIDOS EN EL PAQUETE -->
+
+<details class="detalle-paquete">
+
+    <summary>
+        Ver ritmos incluidos
+    </summary>
+
+    <div class="lista-ritmos-pack">
+
+        <div class="ritmo-pack">
+            <span>🥁 Cumbias profesionales</span>
+            <strong>2</strong>
+        </div>
+
+        <div class="ritmo-pack">
+            <span>🥁 Corrido Norteño</span>
+            <strong>1</strong>
+        </div>
+
+        <div class="ritmo-pack">
+            <span>🥁 Júbilo</span>
+            <strong>2</strong>
+        </div>
+
+        <div class="ritmo-pack">
+            <span>🥁 Adoraciones</span>
+            <strong>3</strong>
+        </div>
+
+        <div class="ritmo-pack">
+            <span>🥁 Vals Ranchero</span>
+            <strong>1</strong>
+        </div>
+
+        <div class="ritmo-pack">
+            <span>🥁 Bolero</span>
+            <strong>1</strong>
+        </div>
+
+        <div class="total-ritmos-pack">
+            <span>Total de ritmos</span>
+            <strong>10</strong>
+        </div>
+
+    </div>
+
+</details>
+            <ul class="beneficios-paquete">
+
+                <li>✓ 10 ritmos seleccionados</li>
+
+                <li>✓ Formato .STY</li>
+
+                <li>✓ Entrega digital</li>
+
+                <li>✓ Para teclados Yamaha</li>
+
+            </ul>
+
+            <button class="btn-agregar btn-paquete"
+                    type="button"
+                    data-id="1001">
+
+                🛒 Agregar paquete al carrito
+
+            </button>
+
+        </article>
+
+    </div>
+
+</section>
+<!-- =================================
+     PREGUNTAS FRECUENTES
+================================= -->
+
+<section class="faq" id="preguntas">
+
+    <h2>
+        Preguntas <span>frecuentes</span>
+    </h2>
+
+    <p class="descripcion-faq">
+        Resuelve tus dudas antes de realizar tu compra.
+    </p>
+
+    <div class="contenedor-faq">
+
+        <details class="pregunta">
+
+            <summary>
+                ¿Qué son los ritmos en formato STY?
+            </summary>
+
+            <p>
+                Son archivos de acompañamiento musical
+                diseñados para teclados Yamaha, que
+                permiten interpretar diferentes géneros
+                musicales utilizando el acompañamiento
+                automático del instrumento.
+            </p>
+
+        </details>
+
+        <details class="pregunta">
+
+            <summary>
+                ¿Cómo puedo comprar un ritmo?
+            </summary>
+
+            <p>
+                Selecciona tus ritmos favoritos, agrégalos
+                al carrito y presiona el botón Finalizar
+                pedido por WhatsApp. Te atenderemos
+                personalmente para completar tu compra.
+            </p>
+
+        </details>
+
+        <details class="pregunta">
+
+            <summary>
+                ¿Cómo sé si mi teclado es compatible?
+            </summary>
+
+            <p>
+                Puedes utilizar nuestro verificador de
+                compatibilidad o escribirnos por WhatsApp
+                indicando el modelo de tu teclado Yamaha.
+            </p>
+
+            <a href="#compatibilidad">
+                Verificar mi teclado
+            </a>
+
+        </details>
+
+        <details class="pregunta">
+
+            <summary>
+                ¿Puedo escuchar los ritmos antes de comprar?
+            </summary>
+
+            <p>
+                Sí. Cada ritmo cuenta con una demostración
+                de audio que puedes escuchar directamente
+                desde nuestro catálogo.
+            </p>
+
+        </details>
+
+        <details class="pregunta">
+
+            <summary>
+                ¿Cuánto cuesta cada ritmo?
+            </summary>
+
+            <p>
+                Cada ritmo individual tiene un precio
+                de $7.00 USD. También ofrecemos un
+                paquete de 10 ritmos seleccionados
+                por $25.00 USD.
+            </p>
+
+        </details>
+
+        <details class="pregunta">
+
+            <summary>
+                ¿Puedo elegir los ritmos del paquete?
+            </summary>
+
+            <p>
+                El paquete contiene una selección de
+                10 ritmos previamente definida por
+                Daniel Ritmos Yamaha. Puedes consultar
+                su contenido antes de comprar.
+            </p>
+
+            <a href="#paquetes">
+                Ver paquete disponible
+            </a>
+
+        </details>
+
+        <details class="pregunta">
+
+            <summary>
+                ¿Cómo recibo mis ritmos?
+            </summary>
+
+            <p>
+                La entrega se realiza de manera digital.
+                Al realizar tu pedido por WhatsApp,
+                te proporcionaremos los detalles del
+                proceso de pago y entrega.
+            </p>
+
+        </details>
+
+    </div>
+
+    <!-- CONTACTO ADICIONAL -->
+
+    <div class="faq-contacto">
+
+        <p>¿Todavía tienes dudas?</p>
+
+        <a href="https://api.whatsapp.com/send?phone=50576426828"
+           class="btn-consulta"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            Consultar por WhatsApp
+
+        </a>
+
+    </div>
+
+</section>
+    </main>
+
+
+   <!-- =================================
+     PIE DE PÁGINA PROFESIONAL
+================================= -->
+
+<footer id="contacto">
+
+    <div class="footer-contenedor">
+
+        <!-- IDENTIDAD DEL NEGOCIO -->
+
+        <div class="footer-marca">
+
+            <img src="assets/images/logo.png"
+                 alt="Daniel Ritmos Yamaha">
+
+            <p>
+                Ritmos profesionales para teclados
+                Yamaha. Dale vida a tu música con
+                nuestros estilos musicales.
+            </p>
+
+        </div>
+
+        <!-- NAVEGACIÓN -->
+
+        <div class="footer-columna">
+
+            <h3>Navegación</h3>
+
+            <ul>
+
+                <li>
+                    <a href="#inicio">Inicio</a>
+                </li>
+
+                <li>
+                    <a href="#compatibilidad">
+                        Compatibilidad
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#catalogo">Catálogo</a>
+                </li>
+
+                <li>
+                    <a href="#paquetes">Paquetes</a>
+                </li>
+
+                <li>
+                    <a href="#preguntas">
+                        Preguntas frecuentes
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+        <!-- CONTACTO -->
+
+        <div class="footer-columna">
+
+            <h3>Contacto</h3>
+
+            <ul>
+
+                <li>🇳🇮 Nicaragua</li>
+
+                <li>
+
+                    <a href="https://api.whatsapp.com/send?phone=50576426828"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        +505 7642 6828
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="https://api.whatsapp.com/send?phone=50576426828"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        WhatsApp Business
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+        <!-- REDES SOCIALES -->
+
+        <div class="footer-columna">
+
+            <h3>Síguenos</h3>
+
+            <div class="redes-sociales">
+
+    <!-- YOUTUBE -->
+
+    <a href="https://www.youtube.com/@ritmosyamaha1"
+       class="red-youtube"
+       target="_blank"
+       rel="noopener noreferrer">
+
+        <svg class="icono-youtube"
+             xmlns="http://www.w3.org/2000/svg"
+             viewBox="0 0 24 24"
+             width="24"
+             height="24"
+             aria-hidden="true">
+
+            <path fill="currentColor"
+                d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/>
+
+            <path fill="#FFFFFF"
+                d="M9.545 15.568V8.432L15.818 12z"/>
+
+        </svg>
+
+        YouTube
+
+    </a>
+
+    <!-- TIKTOK -->
+
+    <a href="https://www.tiktok.com/@ritmosyamahanic"
+       class="red-tiktok"
+       target="_blank"
+       rel="noopener noreferrer">
+
+        <svg class="icono-tiktok"
+             xmlns="http://www.w3.org/2000/svg"
+             viewBox="0 0 24 24"
+             width="22"
+             height="22"
+             aria-hidden="true">
+
+            <path fill="currentColor"
+                d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.18 1.73 2.89 2.89 0 0 1 2.31-4.64c.3 0 .59.05.86.13V9.4a6.34 6.34 0 0 0-1-.08A6.34 6.34 0 1 0 15.82 15.67V8.68A8.18 8.18 0 0 0 20.6 10.2V6.75a4.85 4.85 0 0 1-1.01-.06z"/>
+
+        </svg>
+
+        TikTok
+
+    </a>
+
+</div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- DERECHOS DE AUTOR -->
+
+    <div class="footer-inferior">
+
+        <p>
+            © <span id="anio-actual"></span>
+            Daniel Ritmos Yamaha.
+            Todos los derechos reservados.
+        </p>
+
+        <p class="footer-credito">
+            Desarrollado por Daniel Amador
+        </p>
+
+    </div>
+
+</footer>
+
+    <!-- =================================
+         PANEL LATERAL DEL CARRITO
+    ================================= -->
+
+    <dialog id="panel-carrito"
+            aria-labelledby="titulo-carrito">
+
+        <!-- ENCABEZADO DEL CARRITO -->
+
+        <div class="carrito-encabezado">
+
+            <h2 id="titulo-carrito">
+                Mi carrito
+            </h2>
+
+            <button id="cerrar-carrito"
+                    type="button"
+                    aria-label="Cerrar carrito">
+
+                ✕
+
+            </button>
+
+        </div>
+
+        <!-- PRODUCTOS SELECCIONADOS -->
+
+        <div id="lista-carrito"
+             aria-live="polite">
+
+        </div>
+
+        <!-- TOTAL DEL PEDIDO -->
+
+        <div class="carrito-total">
+
+            <span>Total</span>
+
+            <strong id="total-carrito">
+                $0.00
+            </strong>
+
+        </div>
+
+<!-- FINALIZAR PEDIDO POR WHATSAPP -->
+
+<a id="finalizar-pedido"
+   class="btn-finalizar"
+   target="_blank"
+   rel="noopener noreferrer"
+   hidden>
+
+    Finalizar pedido por WhatsApp
+
+</a>
+    </dialog>
+<!-- =================================
+     BOTÓN FLOTANTE DE WHATSAPP
+================================= -->
+
+<a href="https://api.whatsapp.com/send?phone=50576426828&amp;text=Hola%2C%20Daniel%20Ritmos%20Yamaha.%20Me%20gustar%C3%ADa%20obtener%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20ritmos."
+   class="whatsapp-flotante"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Consultar por WhatsApp">
+
+    <span class="whatsapp-texto">
+        ¿Necesitas ayuda?
+    </span>
+
+    <svg xmlns="http://www.w3.org/2000/svg"
+         viewBox="0 0 24 24"
+         width="34"
+         height="34"
+         fill="currentColor"
+         aria-hidden="true">
+
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.224-.644.075-.297-.149-1.255-.463-2.39-1.475-.884-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.075-.792.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.875 1.213 3.074c.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.718 2.006-1.412.247-.694.247-1.289.173-1.413-.074-.124-.272-.198-.569-.347z"/>
+
+        <path fill-rule="evenodd"
+              d="M12.05 0C5.495 0 .16 5.333 .16 11.89c0 2.096.547 4.143 1.588 5.947L.06 24l6.305-1.654a11.86 11.86 0 0 0 5.682 1.447h.005c6.554 0 11.89-5.334 11.89-11.89C23.942 5.345 18.607 0 12.05 0zm.002 21.785h-.004a9.875 9.875 0 0 1-5.032-1.378l-.36-.214-3.742.982 1-3.648-.235-.374a9.861 9.861 0 0 1-1.51-5.263c0-5.45 4.435-9.883 9.887-9.883 5.448 0 9.88 4.436 9.88 9.887 0 5.45-4.433 9.891-9.884 9.891z"/>
+
+    </svg>
+
+</a>
+<!-- =================================
+     CONFIRMACIÓN CAMBIO DE PAQUETE
+================================= -->
+
+<dialog id="modal-paquete"
+        aria-labelledby="titulo-modal">
+
+    <div class="modal-encabezado">
+
+        <h2 id="titulo-modal">
+            Actualizar carrito
+        </h2>
+
+        <button id="cerrar-modal"
+                type="button"
+                aria-label="Cerrar ventana">
+            ✕
+        </button>
+
+    </div>
+
+    <p class="modal-descripcion">
+        El paquete de 10 ritmos ya incluye
+        los siguientes productos de tu carrito.
+    </p>
+
+    <!-- LISTA DE RITMOS -->
+
+    <div id="modal-productos"></div>
+
+    <!-- COMPARACIÓN DE PRECIOS -->
+
+    <div class="modal-precios">
+
+        <div class="modal-fila">
+
+            <span>Total actual</span>
+
+            <strong id="modal-total-actual">
+                $0.00
+            </strong>
+
+        </div>
+
+        <div class="modal-fila">
+
+            <span>Total con el paquete</span>
+
+            <strong id="modal-total-nuevo">
+                $0.00
+            </strong>
+
+        </div>
+
+    </div>
+
+    <!-- INFORMACIÓN DE AHORRO -->
+
+    <div id="modal-beneficio"></div>
+
+    <p class="modal-pregunta">
+        ¿Deseas cambiar al paquete completo?
+    </p>
+
+    <p class="modal-nota">
+        Los demás productos se conservarán.
+    </p>
+
+    <!-- BOTONES DE CONFIRMACIÓN -->
+
+    <div class="modal-botones">
+
+        <button id="cancelar-paquete"
+                type="button"
+                autofocus>
+
+            Cancelar
+
+        </button>
+
+        <button id="confirmar-paquete"
+                type="button">
+
+            Cambiar al paquete
+
+        </button>
+
+    </div>
+
+</dialog>
+<!-- NOTIFICACIONES PERSONALIZADAS -->
+
+<div id="notificacion"
+     class="notificacion"
+     role="status"
+     aria-live="polite"
+     aria-atomic="true">
+
+    <span id="notificacion-icono"
+          aria-hidden="true"></span>
+
+    <span id="notificacion-mensaje"></span>
+
+</div>
+</body>
+
+</html>
