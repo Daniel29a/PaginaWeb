@@ -41,7 +41,7 @@ jobs:
         run: |
           mkdir -p _site
 
-          cp index.html _site/
+          cp index.html prueba-whatsapp.html _site/
 
           cp -r css js data assets admin _site/
 
