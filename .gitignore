@@ -1,0 +1,50 @@
+# ==========================================
+# DANIEL RITMOS YAMAHA
+# PROTECCIÓN DEL REPOSITORIO
+# ==========================================
+
+# Variables de entorno privadas
+.env
+.env.*
+!.env.example
+
+# Archivos de respaldo
+*respaldo*
+*.bak
+*.backup
+*.old
+
+# Archivos temporales
+*.tmp
+*.temp
+*.swp
+
+# Claves privadas y certificados
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Registros de errores
+*.log
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Configuración local del editor
+.vscode/
+.idea/
+
+# Dependencias
+node_modules/
+
+# Archivos de compilación
+_site/
+dist/
+build/
+
+# Archivos originales de ritmos comerciales
+*.sty
+*.STY

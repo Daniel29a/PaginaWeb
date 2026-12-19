@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Panel Administrativo | Daniel Ritmos Yamaha</title>
+
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+    <!-- ======================================
+         PANTALLA DE INICIO DE SESIÓN
+    ======================================= -->
+
+    <section id="loginScreen" class="login-screen">
+
+        <div class="login-card">
+
+            <img
+                src="../assets/images/logo.png"
+                alt="Daniel Ritmos Yamaha"
+                class="login-logo"
+            >
+
+            <span class="eyebrow">ACCESO PRIVADO</span>
+
+            <h1>Panel administrativo</h1>
+
+            <p>Gestiona tu negocio desde cualquier lugar.</p>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="loginEmail">Correo electrónico</label>
+
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        placeholder="Tu correo electrónico"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Contraseña</label>
+
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Tu contraseña"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" id="loginButton" class="btn-primary">
+                    Iniciar sesión
+                </button>
+
+                <p id="loginMessage" class="form-message" role="status"></p>
+
+            </form>
+
+            <a href="../index.html" class="back-link">
+                ← Volver a la tienda
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         PANEL ADMINISTRATIVO
+    ======================================= -->
+
+    <div id="adminPanel" class="admin-layout" hidden>
+
+        <!-- MENÚ LATERAL -->
+
+        <aside id="sidebar" class="sidebar">
+
+            <div class="sidebar-brand">
+
+                <img
+                    src="../assets/images/logo.png"
+                    alt="Daniel Ritmos Yamaha"
+                >
+
+                <div>
+                    <h2>DANIEL</h2>
+                    <span>RITMOS YAMAHA</span>
+                </div>
+
+            </div>
+
+            <div class="sidebar-label">ADMINISTRACIÓN</div>
+
+            <nav class="sidebar-nav">
+
+                <button class="nav-item active" data-section="dashboard">
+                    <span>▦</span> Dashboard
+                </button>
+
+                <button class="nav-item" data-section="ritmos">
+                    <span>♫</span> Mis ritmos
+                </button>
+
+                <button class="nav-item" data-section="nuevo">
+                    <span>＋</span> Agregar ritmo
+                </button>
+
+                <button class="nav-item" data-section="paquetes">
+                    <span>▣</span> Paquetes
+                </button>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a
+                    href="../index.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="nav-item"
+                >
+                    <span>↗</span> Ver tienda
+                </a>
+
+                <button id="logoutButton" class="nav-item logout-button">
+                    <span>⇥</span> Cerrar sesión
+                </button>
+
+            </div>
+
+        </aside>
+
+        <div id="sidebarOverlay" class="sidebar-overlay" hidden></div>
+
+
+        <!-- CONTENIDO PRINCIPAL -->
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button
+                        id="menuButton"
+                        class="menu-button"
+                        aria-label="Abrir menú"
+                        aria-expanded="false"
+                    >
+                        ☰
+                    </button>
+
+                    <div>
+                        <h2 id="pageTitle">Dashboard</h2>
+                        <p>Panel de administración</p>
+                    </div>
+
+                </div>
+
+                <div class="admin-profile">
+
+                    <div class="profile-avatar">D</div>
+
+                    <div>
+                        <strong>Daniel</strong>
+                        <span>Administrador</span>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <div class="content-area">
+
+                <!-- DASHBOARD -->
+
+                <section id="dashboard" class="page-section">
+
+                    <div class="welcome-card">
+
+                        <span class="eyebrow">DANIEL RITMOS YAMAHA</span>
+
+                        <h1>Bienvenido, Daniel</h1>
+
+                        <p>
+                            Administra tus ritmos, audios y paquetes
+                            desde un solo lugar.
+                        </p>
+
+                        <button
+                            class="btn-primary"
+                            data-section="nuevo"
+                        >
+                            + Agregar nuevo ritmo
+                        </button>
+
+                    </div>
+
+                    <div class="stats-grid">
+
+                        <article class="stat-card">
+                            <span>Total de ritmos</span>
+                            <strong id="totalRitmos">—</strong>
+                            <small>Productos registrados</small>
+                        </article>
+
+                        <article class="stat-card">
+                            <span>Ritmos publicados</span>
+                            <strong id="ritmosActivos">—</strong>
+                            <small>Visibles en la tienda</small>
+                        </article>
+
+                        <article class="stat-card">
+                            <span>Ritmos ocultos</span>
+                            <strong id="ritmosOcultos">—</strong>
+                            <small>No visibles al público</small>
+                        </article>
+
+                        <article class="stat-card">
+                            <span>Paquetes</span>
+                            <strong id="totalPaquetes">—</strong>
+                            <small>Paquetes registrados</small>
+                        </article>
+
+                    </div>
+
+                    <div class="panel-card">
+
+                        <div class="section-heading">
+                            <h2>Últimos ritmos agregados</h2>
+
+                            <button
+                                class="btn-secondary"
+                                data-section="ritmos"
+                            >
+                                Ver todos
+                            </button>
+                        </div>
+
+                        <div id="recentRitmos"></div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ADMINISTRAR RITMOS -->
+
+                <section id="ritmos" class="page-section" hidden>
+
+                    <div class="section-heading">
+
+                        <div>
+                            <h1>Mis ritmos</h1>
+                            <p>Administra tu catálogo de productos.</p>
+                        </div>
+
+                        <button
+                            class="btn-primary"
+                            data-section="nuevo"
+                        >
+                            + Nuevo ritmo
+                        </button>
+
+                    </div>
+
+                    <div class="panel-card">
+
+                        <div class="filters">
+
+                            <input
+                                type="search"
+                                id="buscarRitmo"
+                                placeholder="Buscar ritmo..."
+                                aria-label="Buscar ritmo"
+                            >
+
+                            <select
+                                id="filtroEstado"
+                                aria-label="Filtrar por estado"
+                            >
+                                <option value="todos">Todos</option>
+                                <option value="activos">Publicados</option>
+                                <option value="ocultos">Ocultos</option>
+                            </select>
+
+                        </div>
+
+                        <div class="table-container">
+
+                            <table class="data-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Nombre</th>
+                                        <th>Género</th>
+                                        <th>Precio</th>
+                                        <th>Audio</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="tablaRitmos"></tbody>
+
+                            </table>
+
+                        </div>
+
+                        <p id="ritmosMessage" role="status"></p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- AGREGAR Y EDITAR RITMOS -->
+
+                <section id="nuevo" class="page-section" hidden>
+
+                    <div class="section-heading">
+
+                        <div>
+                            <h1 id="formTitle">Agregar nuevo ritmo</h1>
+                            <p>Completa la información del producto.</p>
+                        </div>
+
+                    </div>
+
+                    <div class="panel-card">
+
+                        <form id="ritmoForm">
+
+                            <input type="hidden" id="ritmoId">
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+
+                                    <label for="ritmoNombre">
+                                        Nombre del ritmo
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="ritmoNombre"
+                                        placeholder="Ej. Corrido Norteño 2"
+                                        required
+                                    >
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="ritmoGenero">Género</label>
+
+                                    <input
+                                        type="text"
+                                        id="ritmoGenero"
+                                        list="generos"
+                                        placeholder="Selecciona o escribe"
+                                        required
+                                    >
+
+                                    <datalist id="generos">
+                                        <option value="Corrido">
+                                        <option value="Cumbia">
+                                        <option value="Ranchera">
+                                        <option value="Bolero">
+                                        <option value="Júbilo">
+                                        <option value="Adoración">
+                                        <option value="Merengue">
+                                        <option value="Bachata">
+                                        <option value="Salsa">
+                                    </datalist>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="ritmoPrecio">
+                                        Precio en dólares ($)
+                                    </label>
+
+                                    <input
+                                        type="number"
+                                        id="ritmoPrecio"
+                                        min="0"
+                                        max="99999999.99"
+                                        step="0.01"
+                                        value="8.00"
+                                        required
+                                    >
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="ritmoFormato">Formato</label>
+
+                                    <select id="ritmoFormato">
+                                        <option value="STY">STY</option>
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="ritmoDescripcion">
+                                    Descripción
+                                </label>
+
+                                <textarea
+                                    id="ritmoDescripcion"
+                                    rows="4"
+                                    placeholder="Descripción del ritmo..."
+                                ></textarea>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="ritmoAudio">
+                                    Audio de demostración
+                                </label>
+
+                                <div class="upload-area">
+
+                                    <span class="upload-icon">♫</span>
+
+                                    <h3>Seleccionar archivo MP3</h3>
+
+                                    <p>Tamaño máximo: 20 MB</p>
+
+                                    <input
+                                        type="file"
+                                        id="ritmoAudio"
+                                        accept=".mp3,audio/mpeg"
+                                    >
+
+                                    <audio
+                                        id="audioPreview"
+                                        controls
+                                        hidden
+                                    ></audio>
+
+                                    <p id="audioMessage" role="status"></p>
+
+                                </div>
+
+                            </div>
+
+                            <label class="switch-row">
+
+                                <input
+                                    type="checkbox"
+                                    id="ritmoActivo"
+                                    checked
+                                >
+
+                                <span>Publicar ritmo en la tienda</span>
+
+                            </label>
+
+                            <div class="form-actions">
+
+                                <button
+                                    type="submit"
+                                    id="guardarRitmo"
+                                    class="btn-primary"
+                                >
+                                    Guardar ritmo
+                                </button>
+
+                                <button
+                                    type="button"
+                                    id="cancelarRitmo"
+                                    class="btn-secondary"
+                                >
+                                    Cancelar
+                                </button>
+
+                            </div>
+
+                            <p id="ritmoMessage" class="form-message" role="status"></p>
+
+                        </form>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ADMINISTRAR PAQUETES -->
+
+                <section id="paquetes" class="page-section" hidden>
+
+                    <div class="section-heading">
+
+                        <div>
+                            <h1>Mis paquetes</h1>
+                            <p>Administra tus promociones y ofertas.</p>
+                        </div>
+
+                        <button id="nuevoPaquete" class="btn-primary">
+                            + Nuevo paquete
+                        </button>
+
+                    </div>
+
+                    <div id="listaPaquetes" class="packages-grid"></div>
+
+                    <div id="paqueteFormCard" class="panel-card" hidden>
+
+                        <h2 id="paqueteFormTitle">Crear paquete</h2>
+
+                        <form id="paqueteForm">
+
+                            <input type="hidden" id="paqueteId">
+
+                            <div class="form-group">
+
+                                <label for="paqueteNombre">Nombre</label>
+
+                                <input
+                                    type="text"
+                                    id="paqueteNombre"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="paquetePrecio">
+                                    Precio en dólares ($)
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="paquetePrecio"
+                                    min="0"
+                                    max="99999999.99"
+                                    step="0.01"
+                                    value="25.00"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="paqueteDescripcion">
+                                    Descripción
+                                </label>
+
+                                <textarea
+                                    id="paqueteDescripcion"
+                                    rows="4"
+                                ></textarea>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label>Seleccionar ritmos incluidos</label>
+
+                                <div id="seleccionRitmos"></div>
+
+                            </div>
+
+                            <label class="switch-row">
+
+                                <input
+                                    type="checkbox"
+                                    id="paqueteActivo"
+                                    checked
+                                >
+
+                                <span>Publicar paquete en la tienda</span>
+
+                            </label>
+
+                            <div class="form-actions">
+
+                                <button
+                                    type="submit"
+                                    class="btn-primary"
+                                >
+                                    Guardar paquete
+                                </button>
+
+                                <button
+                                    type="button"
+                                    id="cancelarPaquete"
+                                    class="btn-secondary"
+                                >
+                                    Cancelar
+                                </button>
+
+                            </div>
+
+                            <p id="paqueteMessage" role="status"></p>
+
+                        </form>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <footer class="admin-footer">
+                Daniel Ritmos Yamaha · Panel administrativo
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- NOTIFICACIONES -->
+
+    <div id="toast" class="toast" role="status" hidden></div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script type="module" src="admin.js"></script>
+
+</body>
+
+</html>

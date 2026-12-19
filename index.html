@@ -28,6 +28,9 @@
     <meta name="robots"
           content="index, follow">
 
+    <link rel="canonical"
+          href="https://daniel29a.github.io/PaginaWeb/">
+
     <!-- =================================
          FAVICON PERSONALIZADO
     ================================= -->
@@ -58,14 +61,21 @@
     <meta property="og:description"
           content="Dale vida a tu música con ritmos profesionales para teclados Yamaha. Escucha nuestras demostraciones y descubre nuestros paquetes.">
 
-    <!-- Agregaremos og:url y og:image al publicar -->
+    <meta property="og:url"
+          content="https://daniel29a.github.io/PaginaWeb/">
+
+    <meta property="og:image"
+          content="https://daniel29a.github.io/PaginaWeb/assets/images/logo.png">
+
+    <meta property="og:image:alt"
+          content="Logo de Daniel Ritmos Yamaha">
 
     <!-- =================================
          TARJETAS PARA X / TWITTER
     ================================= -->
 
     <meta name="twitter:card"
-          content="summary_large_image">
+          content="summary">
 
     <meta name="twitter:title"
           content="Daniel Ritmos Yamaha">
@@ -73,7 +83,19 @@
     <meta name="twitter:description"
           content="Ritmos profesionales para teclados Yamaha. Cumbias, corridos, adoraciones, júbilos, boleros y más.">
 
-    <!-- Agregaremos twitter:image al publicar -->
+    <meta name="twitter:image"
+          content="https://daniel29a.github.io/PaginaWeb/assets/images/logo.png">
+
+    <!-- =================================
+         OPTIMIZACIÓN DE CONEXIONES
+    ================================= -->
+
+    <link rel="preconnect"
+          href="https://bnvijpzmnwifzwcmyswl.supabase.co">
+
+    <link rel="preconnect"
+          href="https://cdn.jsdelivr.net"
+          crossorigin>
 
     <!-- =================================
          HOJA DE ESTILOS
@@ -84,25 +106,39 @@
           href="css/styles.css?v=20261219-1">
 
     <!-- =================================
-         JAVASCRIPT
-         CONTROL DE VERSIONES
+         SISTEMA DE ACTUALIZACIÓN AUTOMÁTICA
     ================================= -->
 
-   <!-- =================================
-     SISTEMA DE ACTUALIZACIÓN AUTOMÁTICA
-================================= -->
+    <script src="js/actualizaciones.js?v=1.0.0"
+            defer></script>
 
-<script src="js/actualizaciones.js?v=1.0.0" defer></script>
+    <!-- =================================
+         JAVASCRIPT PRINCIPAL
+         CONEXIÓN DINÁMICA CON SUPABASE
+    ================================= -->
 
-<!-- =================================
-     JAVASCRIPT PRINCIPAL
-================================= -->
-
-<script src="js/main.js?v=20261219-1" defer></script>
+    <script type="module"
+            src="js/main.js?v=20261219-2"></script>
 
 </head>
 
 <body>
+
+<!-- =================================
+     AVISO SI JAVASCRIPT ESTÁ DESACTIVADO
+================================= -->
+
+<noscript>
+
+    <p style="padding: 15px; text-align: center; background: #181818; color: #ffffff;">
+
+        Para consultar nuestro catálogo, escuchar ritmos
+        y utilizar el carrito, necesitas activar JavaScript
+        en tu navegador.
+
+    </p>
+
+</noscript>
 
 <!-- =================================
      BARRA DE NAVEGACIÓN
@@ -114,7 +150,8 @@
 
     <div class="logo">
 
-        <a href="#inicio">
+        <a href="#inicio"
+           aria-label="Daniel Ritmos Yamaha - Inicio">
 
             <img src="assets/images/logo.png"
                  alt="Daniel Ritmos Yamaha">
@@ -176,7 +213,8 @@
     <button class="carrito"
             type="button"
             aria-haspopup="dialog"
-            aria-controls="panel-carrito">
+            aria-controls="panel-carrito"
+            disabled>
 
         🛒 Carrito (0)
 
@@ -190,7 +228,9 @@
 
 <main>
 
-    <!-- PORTADA PRINCIPAL -->
+    <!-- =================================
+         PORTADA PRINCIPAL
+    ================================= -->
 
     <section class="hero" id="inicio">
 
@@ -272,6 +312,7 @@
                     placeholder="Ejemplo: PSR-E473"
                     aria-label="Modelo de teclado Yamaha"
                     maxlength="40"
+                    autocomplete="off"
                     required
                 >
 
@@ -294,7 +335,7 @@
     </section>
 
     <!-- =================================
-         CATÁLOGO DE RITMOS
+         CATÁLOGO DINÁMICO DE RITMOS
     ================================= -->
 
     <section class="catalogo" id="catalogo">
@@ -351,18 +392,22 @@
            aria-live="polite">
         </p>
 
-        <!-- TARJETAS GENERADAS CON JAVASCRIPT -->
+        <!-- =================================
+             RITMOS OBTENIDOS DESDE SUPABASE
+        ================================= -->
 
         <div class="contenedor-ritmos"
              id="contenedor-ritmos"
              aria-live="polite">
+
+            <p>Cargando ritmos...</p>
 
         </div>
 
     </section>
 
     <!-- =================================
-         PAQUETES DE RITMOS
+         PAQUETES DINÁMICOS DE RITMOS
     ================================= -->
 
     <section class="paquetes" id="paquetes">
@@ -372,129 +417,22 @@
         </h2>
 
         <p class="descripcion-paquetes">
-            Más ritmos para tu teclado Yamaha,
-            al mejor precio.
+            Descubre nuestras selecciones de ritmos
+            profesionales para tu teclado Yamaha.
         </p>
 
-        <div class="contenedor-paquetes">
+        <!-- =================================
+             PAQUETES OBTENIDOS DESDE SUPABASE
 
-            <article class="tarjeta-paquete">
+             Los nombres, precios, descuentos y
+             contenidos se generan automáticamente
+             desde el archivo main.js.
+        ================================= -->
 
-                <span class="insignia-paquete">
-                    OFERTA ESPECIAL
-                </span>
+        <div class="contenedor-paquetes"
+             aria-live="polite">
 
-                <h3>Paquete de 10 ritmos</h3>
-
-                <!-- PRECIO INDIVIDUAL -->
-
-                <div class="precio-individual">
-
-                    <p>
-                        Precio individual:
-                        <strong>$8.00 por ritmo</strong>
-                    </p>
-
-                    <p>
-                        10 ritmos × $8.00 =
-                        <del>$80.00</del>
-                    </p>
-
-                </div>
-
-                <!-- PRECIO DEL PAQUETE -->
-
-                <div class="precio-paquete">
-
-                    <strong>$25.00</strong>
-
-                    <span class="moneda">USD</span>
-
-                </div>
-
-                <!-- AHORRO DEL CLIENTE -->
-
-                <span class="ahorro">
-                    Ahorras $55.00 USD (69%)
-                </span>
-
-                <!-- PRECIO POR RITMO -->
-
-                <p class="precio-unitario-pack">
-                    Cada ritmo te queda en solo
-                    <strong>$2.50 USD</strong>
-                </p>
-
-                <!-- RITMOS INCLUIDOS EN EL PAQUETE -->
-
-                <details class="detalle-paquete">
-
-                    <summary>
-                        Ver ritmos incluidos
-                    </summary>
-
-                    <div class="lista-ritmos-pack">
-
-                        <div class="ritmo-pack">
-                            <span>🥁 Cumbias profesionales</span>
-                            <strong>2</strong>
-                        </div>
-
-                        <div class="ritmo-pack">
-                            <span>🥁 Corrido Norteño</span>
-                            <strong>1</strong>
-                        </div>
-
-                        <div class="ritmo-pack">
-                            <span>🥁 Júbilo</span>
-                            <strong>2</strong>
-                        </div>
-
-                        <div class="ritmo-pack">
-                            <span>🥁 Adoraciones</span>
-                            <strong>3</strong>
-                        </div>
-
-                        <div class="ritmo-pack">
-                            <span>🥁 Vals Ranchero</span>
-                            <strong>1</strong>
-                        </div>
-
-                        <div class="ritmo-pack">
-                            <span>🥁 Bolero</span>
-                            <strong>1</strong>
-                        </div>
-
-                        <div class="total-ritmos-pack">
-                            <span>Total de ritmos</span>
-                            <strong>10</strong>
-                        </div>
-
-                    </div>
-
-                </details>
-
-                <ul class="beneficios-paquete">
-
-                    <li>✓ 10 ritmos seleccionados</li>
-
-                    <li>✓ Formato .STY</li>
-
-                    <li>✓ Entrega digital</li>
-
-                    <li>✓ Para teclados Yamaha</li>
-
-                </ul>
-
-                <button class="btn-agregar btn-paquete"
-                        type="button"
-                        data-id="1001">
-
-                    🛒 Agregar paquete al carrito
-
-                </button>
-
-            </article>
+            <p>Cargando paquetes...</p>
 
         </div>
 
@@ -516,6 +454,8 @@
 
         <div class="contenedor-faq">
 
+            <!-- FORMATO DE LOS RITMOS -->
+
             <details class="pregunta">
 
                 <summary>
@@ -532,6 +472,8 @@
 
             </details>
 
+            <!-- PROCESO DE COMPRA -->
+
             <details class="pregunta">
 
                 <summary>
@@ -546,6 +488,8 @@
                 </p>
 
             </details>
+
+            <!-- COMPATIBILIDAD -->
 
             <details class="pregunta">
 
@@ -565,6 +509,8 @@
 
             </details>
 
+            <!-- DEMOSTRACIONES DE AUDIO -->
+
             <details class="pregunta">
 
                 <summary>
@@ -572,12 +518,19 @@
                 </summary>
 
                 <p>
-                    Sí. Cada ritmo cuenta con una demostración
-                    de audio que puedes escuchar directamente
-                    desde nuestro catálogo.
+                    Sí. Puedes escuchar las demostraciones
+                    de audio disponibles directamente desde
+                    nuestro catálogo antes de realizar
+                    tu compra.
                 </p>
 
+                <a href="#catalogo">
+                    Escuchar ritmos
+                </a>
+
             </details>
+
+            <!-- PRECIOS DINÁMICOS -->
 
             <details class="pregunta">
 
@@ -586,13 +539,20 @@
                 </summary>
 
                 <p>
-                    Cada ritmo individual tiene un precio
-                    de $8.00 USD. También ofrecemos un
-                    paquete de 10 ritmos seleccionados
-                    por $25.00 USD.
+                    Puedes consultar los precios actualizados
+                    de nuestros ritmos individuales y paquetes
+                    directamente en nuestro catálogo.
+                    Todos los precios se expresan en dólares
+                    estadounidenses (USD).
                 </p>
 
+                <a href="#catalogo">
+                    Consultar precios
+                </a>
+
             </details>
+
+            <!-- CONTENIDO DE LOS PAQUETES -->
 
             <details class="pregunta">
 
@@ -601,17 +561,22 @@
                 </summary>
 
                 <p>
-                    El paquete contiene una selección de
-                    10 ritmos previamente definida por
-                    Daniel Ritmos Yamaha. Puedes consultar
-                    su contenido antes de comprar.
+                    Nuestros paquetes contienen ritmos
+                    previamente seleccionados por
+                    Daniel Ritmos Yamaha.
+
+                    Puedes consultar el contenido y el precio
+                    de cada paquete antes de realizar
+                    tu compra.
                 </p>
 
                 <a href="#paquetes">
-                    Ver paquete disponible
+                    Ver paquetes disponibles
                 </a>
 
             </details>
+
+            <!-- ENTREGA DIGITAL -->
 
             <details class="pregunta">
 
@@ -664,7 +629,8 @@
         <div class="footer-marca">
 
             <img src="assets/images/logo.png"
-                 alt="Daniel Ritmos Yamaha">
+                 alt="Daniel Ritmos Yamaha"
+                 loading="lazy">
 
             <p>
                 Ritmos profesionales para teclados
@@ -867,8 +833,11 @@
 
         <span>Total</span>
 
-        <strong id="total-carrito">
+        <strong id="total-carrito"
+                aria-live="polite">
+
             $0.00
+
         </strong>
 
     </div>
@@ -908,21 +877,22 @@
          fill="currentColor"
          aria-hidden="true">
 
-        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.224-.644.075-.297-.148-1.255-.463-2.39-1.475-.884-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.5-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.075-.792.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.875 1.213 3.074c.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.718 2.006-1.412.247-.694.247-1.289.173-1.413-.074-.124-.272-.198-.569-.347z"/>
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.224-.644.075-.297-.148-1.255-.463-2.39-1.475-.884-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.297-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.5-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.075-.792.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.875 1.213 3.074c.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.718 2.006-1.412.247-.694.247-1.289.173-1.413-.074-.124-.272-.198-.569-.347z"/>
 
         <path fill-rule="evenodd"
-              d="M12.05 0C5.495 0 .16 5.333 .16 11.89c0 2.096.547 4.143 1.588 5.947L.06 24l6.305-1.654a11.86 11.86 0 0 0 5.682 1.447h.005c6.554 0 11.89-5.333 11.89-11.89C23.942 5.345 18.607 0 12.05 0zm.002 21.785h-.004a9.875 9.875 0 0 1-5.032-1.378l-.36-.214-3.742.982 1-3.648-.235-.374a9.861 9.861 0 0 1-1.51-5.263c0-5.45 4.435-9.883 9.887-9.883 5.448 0 9.887 4.436 9.887 9.891 0 5.45-4.433 9.891-9.884 9.891z"/>
+              d="M12.05 0C5.495 0 .16 5.333 .16 11.89c0 2.096.547 4.143 1.588 5.947L.06 24l6.305-1.654a11.86 11.86 0 0 0 5.682 1.447h.005c6.554 0 11.89-5.333 11.89-11.89C23.942 5.345 18.607 0 12.05 0zm.002 21.785h-.004a9.875 9.875 0 0 1-5.032-1.378l-.36-.214-3.742.982 1-3.648-.235-.374a9.861 9.861 0 0 1-1.51-5.263c0-5.45 4.435-9.883 9.887-9.883 5.448 0 9.887 4.436 9.887 9.891 0 5.45-4.433 9.891-9.891 9.891z"/>
 
     </svg>
 
 </a>
 
 <!-- =================================
-     CONFIRMACIÓN CAMBIO DE PAQUETE
+     CONFIRMACIÓN DE CAMBIO DE PAQUETE
 ================================= -->
 
 <dialog id="modal-paquete"
-        aria-labelledby="titulo-modal">
+        aria-labelledby="titulo-modal"
+        aria-describedby="descripcion-modal-paquete">
 
     <div class="modal-encabezado">
 
@@ -940,9 +910,14 @@
 
     </div>
 
-    <p class="modal-descripcion">
-        El paquete de 10 ritmos ya incluye
-        los siguientes productos de tu carrito.
+    <!-- DESCRIPCIÓN DINÁMICA DEL PAQUETE -->
+
+    <p class="modal-descripcion"
+       id="descripcion-modal-paquete">
+
+        Este paquete ya incluye los siguientes
+        productos de tu carrito.
+
     </p>
 
     <!-- LISTA DE RITMOS -->
@@ -975,9 +950,12 @@
 
     </div>
 
-    <!-- INFORMACIÓN DE AHORRO -->
+    <!-- INFORMACIÓN DINÁMICA DE AHORRO -->
 
-    <div id="modal-beneficio"></div>
+    <div id="modal-beneficio"
+         aria-live="polite">
+
+    </div>
 
     <p class="modal-pregunta">
         ¿Deseas cambiar al paquete completo?

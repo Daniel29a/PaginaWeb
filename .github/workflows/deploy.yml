@@ -18,6 +18,10 @@ concurrency:
 
 jobs:
 
+  # ==========================================
+  # PREPARAR SITIO WEB
+  # ==========================================
+
   build:
     runs-on: ubuntu-latest
 
@@ -29,12 +33,59 @@ jobs:
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
 
+      # ==========================================
+      # COPIAR ARCHIVOS DE PRODUCCION
+      # ==========================================
+
       - name: Preparar sitio web
         run: |
           mkdir -p _site
 
           cp index.html _site/
-          cp -r css js data assets _site/
+
+          cp -r css js data assets admin _site/
+
+          touch _site/.nojekyll
+
+      # ==========================================
+      # ELIMINAR ARCHIVOS INNECESARIOS
+      # ==========================================
+
+      - name: Limpiar archivos de respaldo
+        run: |
+          find _site -type f \( \
+            -iname "*respaldo*" -o \
+            -iname "*.bak" -o \
+            -iname "*.backup" -o \
+            -iname "*.tmp" -o \
+            -iname "*.old" -o \
+            -iname ".env" -o \
+            -iname ".env.*" \
+          \) -delete
+
+      # ==========================================
+      # VERIFICAR ARCHIVOS NECESARIOS
+      # ==========================================
+
+      - name: Verificar estructura del proyecto
+        run: |
+          test -f _site/index.html
+          test -f _site/css/styles.css
+          test -f _site/js/main.js
+          test -f _site/js/actualizaciones.js
+          test -f _site/js/supabase.js
+          test -f _site/js/supabase-publico.js
+          test -f _site/admin/index.html
+          test -f _site/admin/admin.css
+          test -f _site/admin/admin.js
+          test -f _site/admin/recuperar.html
+          test -f _site/admin/recuperar.js
+
+          echo "Estructura del proyecto verificada."
+
+      # ==========================================
+      # GENERAR VERSION AUTOMATICA
+      # ==========================================
 
       - name: Generar version automatica
         run: |
@@ -48,57 +99,150 @@ jobs:
 
           carpeta = Path("_site")
 
+          # =====================================
+          # ARCHIVO DE VERSION GLOBAL
+          # =====================================
+
           archivo_version = carpeta / "data/version.json"
 
+          archivo_version.parent.mkdir(
+              parents=True,
+              exist_ok=True
+          )
+
           archivo_version.write_text(
-              json.dumps({"version": version}, indent=4),
+              json.dumps(
+                  {"version": version},
+                  indent=4
+              ),
               encoding="utf-8"
           )
 
+          # =====================================
+          # SISTEMA DE ACTUALIZACIONES
+          # =====================================
+
           archivo_js = carpeta / "js/actualizaciones.js"
 
-          codigo_js = archivo_js.read_text(encoding="utf-8")
+          codigo_js = archivo_js.read_text(
+              encoding="utf-8"
+          )
 
-          codigo_js = re.sub(
+          codigo_js, cambios = re.subn(
               r'const VERSION_ACTUAL = "[^"]*";',
               f'const VERSION_ACTUAL = "{version}";',
               codigo_js
           )
+
+          if cambios != 1:
+              raise RuntimeError(
+                  "No se pudo actualizar VERSION_ACTUAL."
+              )
 
           archivo_js.write_text(
               codigo_js,
               encoding="utf-8"
           )
 
-          archivo_html = carpeta / "index.html"
+          # =====================================
+          # VERSIONAR RECURSOS HTML
+          # =====================================
 
-          codigo_html = archivo_html.read_text(encoding="utf-8")
+          patron_html = re.compile(
+              r'(\b(?:src|href)\s*=\s*["\'])'
+              r'((?:\.\.?/)*'
+              r'(?:[\w.-]+/)*'
+              r'[\w.-]+\.(?:css|js))'
+              r'(?:\?v=[^"\']*)?'
+              r'(["\'])',
+              re.IGNORECASE
+          )
 
-          for recurso in [
-              "css/styles.css",
-              "js/main.js",
-              "js/actualizaciones.js"
-          ]:
-              codigo_html = re.sub(
-                  re.escape(recurso) + r'(?:\?v=[^"]*)?"',
-                  recurso + "?v=" + version + '"',
+          for archivo_html in carpeta.rglob("*.html"):
+
+              codigo_html = archivo_html.read_text(
+                  encoding="utf-8"
+              )
+
+              codigo_html = patron_html.sub(
+                  lambda m: (
+                      m.group(1)
+                      + m.group(2)
+                      + "?v="
+                      + version
+                      + m.group(3)
+                  ),
                   codigo_html
               )
 
-          archivo_html.write_text(
-              codigo_html,
-              encoding="utf-8"
+              archivo_html.write_text(
+                  codigo_html,
+                  encoding="utf-8"
+              )
+
+              print(
+                  "HTML versionado:",
+                  archivo_html
+              )
+
+          # =====================================
+          # VERSIONAR IMPORTACIONES JAVASCRIPT
+          # =====================================
+
+          patron_import = re.compile(
+              r'(\bfrom\s*["\'])'
+              r'((?:\./|\.\./)[^"\']+?\.js)'
+              r'(?:\?v=[^"\']*)?'
+              r'(["\'])'
           )
 
+          for archivo_modulo in carpeta.rglob("*.js"):
+
+              codigo_modulo = archivo_modulo.read_text(
+                  encoding="utf-8"
+              )
+
+              codigo_modulo = patron_import.sub(
+                  lambda m: (
+                      m.group(1)
+                      + m.group(2)
+                      + "?v="
+                      + version
+                      + m.group(3)
+                  ),
+                  codigo_modulo
+              )
+
+              archivo_modulo.write_text(
+                  codigo_modulo,
+                  encoding="utf-8"
+              )
+
+              print(
+                  "JavaScript versionado:",
+                  archivo_modulo
+              )
+
           print("Version generada:", version)
+
           PY
+
+      # ==========================================
+      # PREPARAR ARCHIVO PARA GITHUB PAGES
+      # ==========================================
 
       - name: Subir sitio preparado
         uses: actions/upload-pages-artifact@v3
+
         with:
           path: _site
 
+  # ==========================================
+  # PUBLICAR SITIO WEB
+  # ==========================================
+
   deploy:
+
     needs: build
 
     runs-on: ubuntu-latest

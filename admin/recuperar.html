@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+
+    <title>Recuperar contraseña | Daniel Ritmos Yamaha</title>
+
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+    <section class="login-screen">
+
+        <div class="login-card">
+
+            <img
+                src="../assets/images/logo.png"
+                alt="Daniel Ritmos Yamaha"
+                class="login-logo"
+            >
+
+            <span class="eyebrow">SEGURIDAD DE LA CUENTA</span>
+
+            <h1>Nueva contraseña</h1>
+
+            <p id="recoveryStatus" role="status">
+                Verificando enlace de recuperación...
+            </p>
+
+            <form id="recoveryForm" hidden>
+
+                <div class="form-group">
+
+                    <label for="newPassword">
+                        Nueva contraseña
+                    </label>
+
+                    <input
+                        type="password"
+                        id="newPassword"
+                        placeholder="Mínimo 12 caracteres"
+                        autocomplete="new-password"
+                        minlength="12"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="confirmPassword">
+                        Confirmar contraseña
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Repite tu contraseña"
+                        autocomplete="new-password"
+                        minlength="12"
+                        required
+                    >
+
+                </div>
+
+                <label class="switch-row">
+
+                    <input
+                        type="checkbox"
+                        id="showPassword"
+                    >
+
+                    <span>Mostrar contraseña</span>
+
+                </label>
+
+                <button
+                    type="submit"
+                    id="updateButton"
+                    class="btn-primary"
+                >
+                    Actualizar contraseña
+                </button>
+
+            </form>
+
+            <p
+                id="recoveryMessage"
+                class="form-message"
+                role="status"
+            ></p>
+
+            <a href="index.html" class="back-link">
+                ← Volver al panel administrativo
+            </a>
+
+        </div>
+
+    </section>
+
+    <script type="module" src="recuperar.js"></script>
+
+</body>
+
+</html>
